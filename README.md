@@ -1,8 +1,11 @@
 # The sharp constant in the geometric rigidity estimate for orientation-preserving deformations with fixed boundary
 
 [![Verify](https://github.com/ssong26/Geometric_Rigidity/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/ssong26/Geometric_Rigidity/actions/workflows/verify.yml?query=branch%3Amain)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25648200-blue)](https://doi.org/10.5281/zenodo.25648200)
 
 Siyuan Song. Paper: [`paper/rigidity_constant.pdf`](paper/rigidity_constant.pdf), source [`paper/rigidity_constant.tex`](paper/rigidity_constant.tex).
+
+Preprint: Zenodo, version v1.0.0, <https://doi.org/10.5281/zenodo.25648200>
 
 ## Results
 
