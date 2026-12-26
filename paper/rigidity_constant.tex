@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SOn}{\mathrm{SO}(n)}
+\newcommand{\Mn}{\R^{n\times n}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\dx}{\,dx}
+
+\title{The sharp constant in the geometric rigidity estimate\\ for orientation-preserving deformations\\ with fixed boundary}
+\author{Siyuan Song\\[2pt]
+\small Providence, RI 02906, USA\\
+\small\href{mailto:songsiyuanxjtu@gmail.com}{\texttt{songsiyuanxjtu@gmail.com}}}
+\date{}
+\begin{document}\maketitle
+
+\begin{abstract}
+Let $u$ be a deformation of a bounded open set $\Omega\subset\R^n$, $n\ge2$, with $u(x)=x$ on the boundary and $\det\nabla u\ge0$. We prove
+\[
+ \int_\Omega|\nabla u-I|^2\dx\le\bigl(1+\sqrt{n-1}\bigr)\int_\Omega\dist^2(\nabla u,\SOn)\dx ,
+\]
+and we show that the constant is sharp, even among smooth diffeomorphisms of $\Omega$ that preserve orientation and equal the identity near the boundary. For $n=2$ the constant is $2$, the same as in Korn's inequality. For $n=3$ it is $1+\sqrt2\approx2.414$. So in three dimensions the constant for finite strain is strictly larger than the constant $2$ of the linear theory, and the factor $2$ is recovered when the strain is uniformly small. The upper bound rests on a pointwise inequality in the principal stretches, with the determinant as null Lagrangian. The lower bound is given by an explicit laminate, in which the material is almost flattened in one direction and stretched by the factor $1+1/\sqrt{n-1}$ in all others. For volume-preserving deformations, $\det\nabla u=1$, we also determine the sharp constant. It lies strictly between $2$ and $1+\sqrt{n-1}$ for $n\ge3$, and for $n=3$ it is $(18+3\sqrt3)/11\approx2.109$. Both constants, their sharpness and the cases of equality in the first inequality have been verified in Lean.
+\end{abstract}
+
+\section{Introduction}
+
+For $w\in W^{1,2}_0(\Omega;\R^n)$, Korn's inequality in its simplest form reads
+\begin{equation}\label{korn}
+ \int_\Omega|\nabla w|^2\dx\le 2\int_\Omega|\sym\nabla w|^2\dx ,
+\end{equation}
+and the constant $2$ is optimal for every $\Omega$; see \cite{Horgan}. Here and below $|\cdot|$ is the Euclidean (Frobenius) norm. In finite elasticity the linear strain $\sym\nabla w$ is replaced by the distance of the deformation gradient from the rotations. The geometric rigidity theorem of Friesecke, James and M\"uller \cite{FJM} states that on a bounded Lipschitz domain (a domain is a connected open set)
+\begin{equation}\label{fjm}
+ \min_{R\in\SOn}\int_\Omega|\nabla u-R|^2\dx\le C(\Omega)\int_\Omega\dist^2(\nabla u,\SOn)\dx
+ \qquad\text{for all }u\in W^{1,2}(\Omega;\R^n).
+\end{equation}
+Earlier estimates of this kind are due to John \cite{John} and Kohn \cite{Kohn}. The value of the constant has received less attention. Lewicka and M\"uller \cite{LM} proved that on the whole plane the best constant in \eqref{fjm} is again $2$, and remarked that it is not clear how to extend their method to $n>2$.
+
+We determine the constant for deformations that are fixed at the boundary and do not reverse orientation. Let
+\[
+ K_n:=1+\sqrt{n-1}.
+\]
+
+\begin{theorem}\label{upper}
+Let $n\ge2$, let $\Omega\subset\R^n$ be a nonempty bounded open set, and let $u:\Omega\to\R^n$ satisfy $u-x\in W^{1,n}_0(\Omega;\R^n)$ and $\det\nabla u\ge0$ almost everywhere. Then
+\begin{equation}\label{main}
+ \int_\Omega|\nabla u-I|^2\dx\le K_n\int_\Omega\dist^2(\nabla u,\SOn)\dx .
+\end{equation}
+Equality holds only if $u(x)=x$ almost everywhere.
+\end{theorem}
+
+\begin{theorem}\label{lower}
+Let $n\ge2$, let $\Omega\subset\R^n$ be open and nonempty, and let $\kappa<K_n$. There is a $C^\infty$ diffeomorphism $u$ of $\R^n$ onto itself with $\det\nabla u>0$ everywhere and $u(x)=x$ outside a compact subset of $\Omega$, such that
+\[
+ \int_\Omega|\nabla u-I|^2\dx>\kappa\int_\Omega\dist^2(\nabla u,\SOn)\dx .
+\]
+\end{theorem}
+
+Since $u=x$ on $\partial\Omega$, the mean value of $\nabla u$ over a bounded $\Omega$ is $I$. Hence the left-hand side of \eqref{main} is also the minimum of $\int_\Omega|\nabla u-R|^2\dx$ over all $R\in\SOn$, and \eqref{main} is an instance of \eqref{fjm} with an explicit constant that does not depend on $\Omega$. The maps of Theorem \ref{lower} are admissible in \eqref{fjm}. This gives a lower bound for the original problem, without any condition on the boundary or on the determinant.
+
+\begin{corollary}\label{cor}
+Let $n\ge2$. For every bounded Lipschitz domain $\Omega\subset\R^n$ the constant in \eqref{fjm} satisfies $C(\Omega)\ge1+\sqrt{n-1}$. The same lower bound holds for the best constant on $\Omega=\R^n$. In particular, the value $2$ found in \cite{LM} for the plane is not the value on $\R^n$ for any $n\ge3$.
+\end{corollary}
+
+For $\Omega=\R^n$ we follow \cite{LM}: the best constant $C(\R^n)$ is the supremum of
+\[
+ \frac{\min_{R\in\SOn}\int_{\R^n}|\nabla u-R|^2\dx}{\int_{\R^n}\dist^2(\nabla u,\SOn)\dx}
+\]
+over all $u\in W^{1,2}_{\mathrm{loc}}(\R^n;\R^n)$ for which the denominator is finite and positive; the numerator takes values in $[0,\infty]$. (In \cite{LM} the constant is defined with norms, so it is the square root of ours, and its value for the plane is stated as $\sqrt2$.) For the maps of Theorem \ref{lower} both integrals are finite, and the minimum is attained at $R=I$, because the numerator is infinite for every other $R$. The denominator is positive for these maps, on $\R^n$ as well as on a bounded $\Omega$: if it were zero, Theorem \ref{upper}, applied in a ball that contains the support of $u-x$, would give $\nabla u=I$ in this ball and hence everywhere, which contradicts the strict inequality in Theorem \ref{lower}. So the corollary follows from Theorem \ref{lower}, applied with $0<\kappa<K_n$.
+
+For $n\ge3$ the constant is smaller if the deformation preserves volume. Let
+\begin{equation}\label{Mn}
+ M_n:=\sup\biggl\{\frac{\sum_iv_i^2-n}{\sum_i(v_i-1)^2}\,:\ v_i>0,\ \prod_iv_i=1,\ v\ne(1,\dots,1)\biggr\}.
+\end{equation}
+
+\begin{theorem}\label{incthm}
+Let $n\ge2$.
+\begin{itemize}
+\item[\textup{(a)}] Let $\Omega\subset\R^n$ be a nonempty bounded open set, and let $u-x\in W^{1,2}_0(\Omega;\R^n)$ with $\det\nabla u=1$ almost everywhere. Then
+\[
+ \int_\Omega|\nabla u-I|^2\dx\le M_n\int_\Omega\dist^2(\nabla u,\SOn)\dx .
+\]
+\item[\textup{(b)}] Let $\Omega\subset\R^n$ be open and nonempty, and let $\kappa<M_n$. There is a $C^\infty$ diffeomorphism $u$ of $\R^n$ onto itself with $\det\nabla u=1$ everywhere and $u(x)=x$ outside a compact subset of $\Omega$, such that
+\[
+ \int_\Omega|\nabla u-I|^2\dx>\kappa\int_\Omega\dist^2(\nabla u,\SOn)\dx .
+\]
+\item[\textup{(c)}] $M_2=2$, and $2<M_n<K_n$ for $n\ge3$. Moreover $M_3=(18+3\sqrt3)/11\approx2.109$.
+\end{itemize}
+\end{theorem}
+
+\paragraph{Mechanical meaning.} The energy density $\dist^2(\nabla u,\SOn)$ is the simplest frame-indifferent measure of finite strain: for $\det F\ge0$ it equals $\sum_i(v_i-1)^2$, where $v_i$ are the principal stretches of $F$. In terms of this energy, \eqref{main} bounds how far the deformation gradient can depart from the identity in a body whose boundary is held fixed. In the plane the bound is the same as in the linear theory. In three dimensions it is not, and the nearly extremal deformations are finely layered: a small volume fraction of the material is almost flattened in one direction, $v_3\approx0$, and stretched by $v_1=v_2=1+1/\sqrt2\approx1.707$ in the other two. The difference between $K_3$ and $2$ is therefore an effect of finite strain. Proposition \ref{small} makes this precise: when $\dist(\nabla u,\SOn)$ is uniformly small, the constant returns to $2$.
+
+\paragraph{Relation to earlier work.} In the case where $u$ is a rigid motion on the boundary, Kohn \cite[Theorem 2.1]{Kohn} bounds the displacement, not the gradient, by an $L^p$ norm of a strain measure that sees only stretching. For bi-Lipschitz maps he also bounds $\int|\nabla u-R|^2$ by the integral of a strain measure to the first power \cite[Theorem 1.10]{Kohn}. He does not determine the constants. The method of \cite{LM} for the plane is different from ours and needs no condition on the determinant. We are not aware of an earlier determination of a sharp constant of this type for $n\ge3$.
+
+\paragraph{The condition on the determinant.} For $n=2$ the condition $\det\nabla u\ge0$ in Theorem \ref{upper} is not needed. Indeed, for every $F\in\R^{2\times2}$ we have $\max_{R\in\mathrm{SO}(2)}\tr(R^TF)=\sqrt{|F|^2+2\det F}$, and hence
+\[
+ 2\dist^2(F,\mathrm{SO}(2))-|F-I|^2=\Bigl(\sqrt{|F|^2+2\det F}-2\Bigr)^2+2\bigl[\tr(F-I)-(\det F-1)\bigr],
+\]
+which replaces \eqref{id} in the proof; the discussion of equality for $n=2$ is unchanged. For $n=3$ the condition $\det\nabla u\ge0$ in Theorem \ref{upper} cannot be dropped: without it the constant is at least $8/3>1+\sqrt2$ (Proposition \ref{nodet}). In particular, the constant in \eqref{fjm} satisfies $C(\Omega)\ge8/3$ for every bounded Lipschitz domain $\Omega\subset\R^3$, and also $C(\R^3)\ge8/3$. (Here the denominator is positive because of \eqref{fjm}, applied in a ball that contains the support of $u-x$: if $\dist(\nabla u,\mathrm{SO}(3))$ vanished, $\nabla u$ would be constant and hence equal to $I$.) We do not know the best constant without this condition. A numerical optimisation over laminates with up to $16$ matrices gave ratios up to about $2.87$ for $n=3$; this value is not proved. We also do not determine the constant $C(\Omega)$ for deformations that are free at the boundary; it depends on $\Omega$.
+
+\section{The upper bound}
+
+Throughout, $q:=\sqrt{n-1}\ge1$, so that $n=q^2+1$ and $K_n=1+q$.
+
+\begin{lemma}\label{scalar}
+For all $v=(v_1,\dots,v_n)\in[0,\infty)^n$,
+\begin{equation}\label{h}
+ h(v):=q\sum_{i=1}^nv_i^2-2(1+q)\sum_{i=1}^nv_i+2\prod_{i=1}^nv_i+q(1+q)^2\ \ge\ 0 .
+\end{equation}
+For $n\ge3$, equality holds exactly if $v=(1,\dots,1)$ or if $v$ is a permutation of $(s,\dots,s,0)$ with $s=1+1/q$.
+\end{lemma}
+
+\begin{proof}
+The function $h$ is continuous and tends to infinity as $|v|\to\infty$ in $[0,\infty)^n$, so it has a minimum point. We show that $h(v)\ge0$ at every minimum point $v$, and we determine when $h(v)=0$. This proves the lemma: it follows that $h\ge0$ everywhere, and then every zero of $h$ is a minimum point.
+
+With $s=1+1/q$ and $n-1=q^2$, completing the square gives
+\begin{equation}\label{sq}
+ h(v)=q\Bigl(\sum_{i=1}^n(v_i-s)^2-s^2\Bigr)+2\prod_{i=1}^nv_i .
+\end{equation}
+
+\emph{Case 1: some component of $v$ vanishes}, say $v_n=0$. Then $h(v)=q\sum_{i<n}(v_i-s)^2\ge0$, with equality exactly if $v_i=s$ for all $i<n$.
+
+\emph{Case 2: all components are positive.} Put $P=\prod_iv_i>0$. Since $\partial_ih(v)=0$, every $v_i$ is a root of
+\begin{equation}\label{quad}
+ q\,t^2-(1+q)\,t+P=0 .
+\end{equation}
+So the components take at most two values. If all are equal to some $a>0$, then $P=a^n$ and \eqref{quad} gives $a^{n-1}+qa=1+q$. The left-hand side is strictly increasing in $a$, so $a=1$, and $h(1,\dots,1)=0$.
+
+Suppose now that $m$ components are equal to $b$ and $n-m$ are equal to $a\ne b$, where $1\le m\le n-1$. Then $a$ and $b$ are the two roots of \eqref{quad}, and so $a+b=s$ and $ab=P/q$. In \eqref{sq} we have $(b-s)^2=a^2$, $(a-s)^2=b^2$ and $s^2=a^2+b^2+2ab$. Therefore
+\[
+ h(v)=q\bigl(ma^2+(n-m)b^2-(a+b)^2+2ab\bigr)=q\bigl((m-1)a^2+(n-m-1)b^2\bigr)\ge0 .
+\]
+For $n\ge3$ the last expression is positive, because $(m-1)+(n-m-1)=n-2\ge1$.
+\end{proof}
+
+For $n=2$ we have $h(v)=(v_1+v_2-2)^2$.
+
+\begin{lemma}\label{pointwise}
+Let $F\in\Mn$ with $\det F\ge0$ have singular values $v_1,\dots,v_n$. Then
+\begin{equation}\label{id}
+ K_n\dist^2(F,\SOn)-|F-I|^2=h(v)+2\bigl[\tr(F-I)-(\det F-1)\bigr].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\det F\ge0$ the polar decomposition gives $\max_{R\in\SOn}\tr(R^TF)=\sum_iv_i$, hence $\dist^2(F,\SOn)=\sum_iv_i^2-2\sum_iv_i+n$. Moreover $|F-I|^2=\sum_iv_i^2-2\tr F+n$ and $\det F=\prod_iv_i$. The left-hand side of \eqref{id} is therefore
+\[
+ q\sum_iv_i^2-2(1+q)\sum_iv_i+qn+2\tr F .
+\]
+Subtracting $2\tr F-2n-2\prod_iv_i+2$ leaves $q\sum_iv_i^2-2(1+q)\sum_iv_i+2\prod_iv_i+n(q+2)-2$. Since $n=q^2+1$, we have $n(q+2)-2=q(1+q)^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{upper}]
+Put $\varphi=u-x\in W^{1,n}_0(\Omega;\R^n)$. Then
+\begin{equation}\label{null}
+ \int_\Omega\tr\nabla\varphi\dx=0,\qquad\int_\Omega\bigl(\det(I+\nabla\varphi)-1\bigr)\dx=0 .
+\end{equation}
+Both identities hold for $\varphi\in C^\infty_c(\Omega;\R^n)$, because the integrands are divergences of fields with compact support. They extend to $W^{1,n}_0$ by density, since $\varphi\mapsto\det(I+\nabla\varphi)$ is continuous from $W^{1,n}(\Omega)$ to $L^1(\Omega)$. Now insert $F=\nabla u(x)$ in \eqref{id} and integrate. By \eqref{null} the bracket contributes nothing, and
+\[
+ K_n\int_\Omega\dist^2(\nabla u,\SOn)\dx-\int_\Omega|\nabla u-I|^2\dx=\int_\Omega h(v(\nabla u))\dx\ge0 .
+\]
+
+Suppose now that equality holds. Then $h(v(\nabla u))=0$ almost everywhere. We show that $\nabla\varphi=0$ almost everywhere; since $\varphi\in W^{1,n}_0(\Omega;\R^n)$, Poincar\'e's inequality then gives $\varphi=0$, that is, $u(x)=x$ almost everywhere.
+
+Let first $n\ge3$. By Lemma \ref{scalar}, $\det\nabla u\in\{0,1\}$ almost everywhere, so $1-\det\nabla u\ge0$. By \eqref{null} the integral of this function is zero. Hence $\det\nabla u=1$, all principal stretches are $1$, and $\dist(\nabla u,\SOn)=0$ almost everywhere. Equality in \eqref{main} then gives $\nabla u=I$ almost everywhere.
+
+Let now $n=2$. Then $v_1+v_2=2$ almost everywhere. For a $2\times2$ matrix $F$ with $\det F\ge0$ we have $(v_1+v_2)^2=|F|^2+2\det F=(F_{11}+F_{22})^2+(F_{12}-F_{21})^2$. With $F=I+\nabla\varphi$, $\vartheta=\tr\nabla\varphi$ and $\omega=\partial_1\varphi_2-\partial_2\varphi_1$ this gives $(2+\vartheta)^2+\omega^2=4$, that is, $\vartheta^2+\omega^2=-4\vartheta$. The integral of $\vartheta$ is zero, so $\vartheta=\omega=0$ almost everywhere. By \eqref{null} we also have $\int_\Omega\det\nabla\varphi\dx=0$, because $\det(I+\nabla\varphi)-1=\vartheta+\det\nabla\varphi$. Since $\vartheta^2+\omega^2=|\nabla\varphi|^2+2\det\nabla\varphi$, we conclude that $\int_\Omega|\nabla\varphi|^2\dx=0$.
+\end{proof}
+
+\begin{remark}
+\label{weak}The proof uses the second identity in \eqref{null} only through the inequality
+\[
+ \int_\Omega\det\nabla u\dx\le|\Omega| .
+\]
+So \eqref{main} holds for all $u\in x+W^{1,2}_0(\Omega;\R^n)$ with $\det\nabla u\ge0$ almost everywhere that satisfy this inequality. For $n\ge3$ and $u-x$ only in $W^{1,2}_0$ we do not know whether \eqref{main} holds without it.
+\end{remark}
+
+\begin{proof}[Proof of Theorem \ref{incthm} \textup{(a)} and \textup{(c)}]
+(a) If $\det F=1$, the formulas in the proof of Lemma \ref{pointwise} give
+\[
+ |F-I|^2+2\tr(F-I)=\sum_iv_i^2-n\le M_n\sum_i(v_i-1)^2=M_n\dist^2(F,\SOn).
+\]
+We insert $F=\nabla u(x)$ and integrate. The integral of $\tr(\nabla u-I)$ vanishes.
+
+(c) Let $\prod_iv_i=1$ and $v\ne(1,\dots,1)$. Then $h(v)=K_n\sum_i(v_i-1)^2-\sum_iv_i^2+n$. For $n\ge3$ this is positive by Lemma \ref{scalar}, so the quotient in \eqref{Mn} is always smaller than $K_n$. For every $n$ the quotient tends to $2$ as $v\to(1,\dots,1)$, because $\prod_iv_i=1$ gives $2\sum_i(v_i-1)=\sum_i(v_i-1)^2+O(|v-(1,\dots,1)|^3)$, and it tends to $1$ as $|v|\to\infty$. Hence $M_n\ge2$. For $n=2$ we have $h(v)=(v_1+v_2-2)^2\ge0$ and $K_2=2$, so $M_2=2$. For $n\ge3$ the vector $v=(\frac32,\frac32,\frac49,1,\dots,1)$ gives the quotient $\frac{275}{131}>2$, so $M_n>2$. By the two limits the supremum is then attained, and therefore $M_n<K_n$.
+
+Let $n=3$ and let $v$ be a point where the supremum is attained. It maximises $\sum_iv_i^2-3-M_3\sum_i(v_i-1)^2$ on the surface $\prod_iv_i=1$. By Lagrange's rule there is a number $\mu$ with $2v_i-2M_3(v_i-1)=2\mu/v_i$ for all $i$. Multiplied by $-v_i/2$, this says that every $v_i$ is a root of the quadratic equation $(M_3-1)t^2-M_3t+\mu=0$. So at least two of the $v_i$ are equal, and $v$ is a permutation of $(s,s,s^{-2})$ with $s>0$, $s\ne1$. For such $v$ the quotient is
+\[
+ \rho(s)=\frac{(s+1)^2(2s^2+1)}{2s^4+s^2+2s+1},\qquad
+ \rho'(s)=-\frac{4s(s+1)(s^2+s+1)(2s^2-2s-1)}{(2s^4+s^2+2s+1)^2}.
+\]
+So $\rho$ has its maximum on $(0,\infty)$ at $s=(1+\sqrt3)/2$, and $M_3=\rho\bigl((1+\sqrt3)/2\bigr)=(18+3\sqrt3)/11$.
+\end{proof}
+
+\section{The lower bound}
+
+\subsection{One lamination step}
+
+\begin{lemma}\label{step}
+Let $F\in\Mn$, $a,m\in\R^n\setminus\{0\}$ and $0<\lambda<1$, and suppose that
+\[
+ P=F+(1-\lambda)\,a\otimes m,\qquad Q=F-\lambda\,a\otimes m
+\]
+have positive determinants. Let $U\subset\R^n$ be a bounded open set and $\eta>0$. There are $\varphi\in C_c^\infty(U;\R^n)$ and disjoint open sets $U_P,U_Q\subset U$ such that $F+\nabla\varphi=P$ on $U_P$ and $F+\nabla\varphi=Q$ on $U_Q$, and moreover
+\[
+ |U_P|\ge\lambda|U|-\eta,\quad|U_Q|\ge(1-\lambda)|U|-\eta,\quad|\nabla\varphi|\le|a||m|+1,\quad\det(F+\nabla\varphi)>0\ \text{ in }U.
+\]
+\end{lemma}
+
+\begin{proof}
+Consider the $1$-periodic function that equals $1-\lambda$ on $(0,\lambda)$ and $-\lambda$ on $(\lambda,1)$. Its mean value is zero. Mollifying it on a small scale and integrating, we obtain a smooth $1$-periodic function $H$ with $-\lambda\le H'\le1-\lambda$ such that $H'=1-\lambda$ on an interval $J_P$ and $H'=-\lambda$ on an interval $J_Q$, where $J_P,J_Q\subset(0,1)$ are open and disjoint and have lengths at least $\lambda-\eta'$ and $1-\lambda-\eta'$. Here $\eta'>0$ is as small as we like. Choose an open set $W$ with compact closure in $U$ and $|U\setminus W|<\eta'$, and $\zeta\in C^\infty_c(U;[0,1])$ with $\zeta=1$ on $W$. For $k\in\mathbb N$ let
+\[
+ \varphi(x)=\frac1k\,\zeta(x)\,H(k\,m\cdot x)\,a,\qquad
+ \nabla\varphi=\zeta\,H'(k\,m\cdot x)\,a\otimes m+\frac1k\,H(k\,m\cdot x)\,a\otimes\nabla\zeta .
+\]
+Let $U_P=\{x\in W:k\,m\cdot x\in J_P+\Z\}$ and define $U_Q$ in the same way with $J_Q$. On these sets $\nabla\zeta=0$, so $F+\nabla\varphi$ equals $P$ and $Q$, respectively. As $k\to\infty$, their measures converge to $|J_P||W|$ and $|J_Q||W|$. This gives the bounds on $|U_P|$ and $|U_Q|$ if $\eta'$ is small and $k$ is large.
+
+The function $t\mapsto\det(F+t\,a\otimes m)$ is affine and is positive at $t=1-\lambda$ and at $t=-\lambda$. Hence it is bounded below by a positive constant on $[-\lambda,1-\lambda]$, an interval that contains all values of $\zeta H'$. The second term of $\nabla\varphi$ is $O(1/k)$ uniformly. So for $k$ large $\det(F+\nabla\varphi)>0$ and $|\nabla\varphi|\le|a||m|+1$.
+\end{proof}
+
+\subsection{Finitely many steps}
+
+A \emph{finite laminate} with average $F$ is a finite family of matrices $F_1,\dots,F_N$ with positive weights $\lambda_1,\dots,\lambda_N$ that is obtained from the single matrix $F$ with weight $1$ by finitely many splittings of the following kind: one member $F_j$ with weight $\lambda_j$ is replaced by the two matrices
+\[
+ P=F_j+(1-\lambda)\,a\otimes m\ \text{ with weight }\lambda\lambda_j,\qquad Q=F_j-\lambda\,a\otimes m\ \text{ with weight }(1-\lambda)\lambda_j ,
+\]
+where $0<\lambda<1$ and $a,m\in\R^n\setminus\{0\}$. The weights always add up to $1$.
+
+\begin{lemma}\label{iter}
+Consider a finite laminate with average $F$, and suppose that all matrices that occur in its construction have positive determinant. There is a constant $M$, which depends only on the laminate, such that for every bounded open set $U\subset\R^n$ and every $\eta>0$ there are $\varphi\in C^\infty_c(U;\R^n)$ and disjoint open sets $U_1,\dots,U_N\subset U$ with
+\[
+ F+\nabla\varphi=F_i\ \text{ on }U_i,\quad|U_i|\ge\lambda_i|U|-\eta,\quad|\nabla\varphi|\le M,\quad\det(F+\nabla\varphi)>0\ \text{ in }U .
+\]
+\end{lemma}
+
+\begin{proof}
+We use induction on the number of splittings. Without a splitting we take $\varphi=0$ and $U_1=U$. Suppose that the statement holds for a laminate with a constant $M$, and that its member $F_j$ is split into $P$ and $Q$ as above. Let $\varphi$ and $U_1,\dots,U_N$ be given by the induction hypothesis with $\eta/2$ in place of $\eta$. Lemma \ref{step}, applied to $F_j$ in the open set $U_j$ with $\eta/2$, gives $\psi\in C^\infty_c(U_j;\R^n)$ and disjoint open sets $U_P,U_Q\subset U_j$. The function $\varphi+\psi$ belongs to $C_c^\infty(U;\R^n)$. Outside $U_j$ nothing has changed. In $U_j$ we have $F+\nabla\varphi+\nabla\psi=F_j+\nabla\psi$, which has positive determinant and equals $P$ on $U_P$ and $Q$ on $U_Q$. Moreover
+\[
+ |U_P|\ge\lambda|U_j|-\frac\eta2\ge\lambda\Bigl(\lambda_j|U|-\frac\eta2\Bigr)-\frac\eta2\ge\lambda\lambda_j|U|-\eta ,
+\]
+and similarly for $U_Q$. Finally, $|\nabla\varphi+\nabla\psi|\le|F_j-F|+|a||m|+1$ in $U_j$. So the statement holds for the new laminate with the constant $\max\{M,\ |F_j-F|+|a||m|+1\}$.
+\end{proof}
+
+\subsection{The laminate}
+
+Let $s=1+1/q$, $\alpha=\sqrt{s^2-1}$ and $0<\delta<1$, and let $e_1,\dots,e_n$ be the standard basis. We describe matrices by their rows. Let
+\[
+ A=I+v\otimes e_n,\qquad v=\alpha e_1-(1-\delta)e_n .
+\]
+The rows of $A$ are $e_1+\alpha e_n,\ e_2,\dots,e_{n-1},\ \delta e_n$. So $\det A=\delta$ and $\tr A=n-1+\delta$, the first row has length $s$, and the first $n-1$ rows are mutually orthogonal.
+
+For $j=2,\dots,n-1$ in turn, we split every matrix $F$ obtained so far. Its first $n-1$ rows are mutually orthogonal, its $j$-th row is $e_j$ and its last row is $\delta e_n$. Choose a unit vector $k$ orthogonal to the first $n-1$ rows of $F$, and replace $F$ by
+\[
+ F_\pm=F\pm\alpha\,e_j\otimes k,\qquad\text{each with weight }\tfrac12 .
+\]
+The $j$-th row becomes $e_j\pm\alpha k$, and the other rows do not change. The step has the following properties.
+\begin{itemize}
+\item The first $n-1$ rows are still mutually orthogonal, and the new $j$-th row has length $\sqrt{1+\alpha^2}=s$, because $k$ is orthogonal to the first $n-1$ rows of $F$ and in particular to $e_j$.
+\item The trace does not change, because $k\cdot e_j=0$.
+\item The determinant does not change. By linearity in the $j$-th row, $\det F_\pm-\det F=\pm\alpha\det F'$, where $F'$ is $F$ with its $j$-th row replaced by $k$. All rows of $F'$ are orthogonal to $e_j$: the row $k$ and the rows $i<n$, $i\ne j$, by the choice of $k$ and the orthogonality of the rows of $F$, and the last row because $j<n$. So $\det F'=0$.
+\end{itemize}
+After these $n-2$ steps, $A$ is the average with equal weights of $N=2^{n-2}$ matrices $F_1,\dots,F_N$. (For $n=2$ there is no step, and $F_1=A$.) All matrices that occur have determinant $\delta$. Every $F_i$ has trace $n-1+\delta$, last row $\delta e_n$, and first $n-1$ rows that are mutually orthogonal and of length $s$.
+
+\begin{lemma}\label{leaves}
+For $i=1,\dots,N$,
+\[
+ |F_i-I|^2=2(1+q)-2\delta+\delta^2,\qquad\dist^2(F_i,\SOn)\le1+(1+\delta)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $|F_i|^2=(n-1)s^2+\delta^2$, and $(n-1)s^2=q^2(1+1/q)^2=(1+q)^2$. Hence
+\[
+ |F_i-I|^2=|F_i|^2-2\tr F_i+n=(1+q)^2+\delta^2-2(q^2+\delta)+q^2+1=2(1+q)-2\delta+\delta^2 .
+\]
+For the second statement, let $R$ be the matrix whose first $n-1$ rows are those of $F_i$ divided by $s$, and whose last row is the unit vector $k$ orthogonal to them, with the sign such that $\det R=1$. Then $R\in\SOn$ and
+\[
+ |F_i-R|^2=(n-1)(s-1)^2+|\delta e_n-k|^2\le1+(1+\delta)^2 .\qedhere
+\]
+\end{proof}
+
+Finally we connect $A$ with $I$. For $0<t<1$ let
+\[
+ B=I-\frac t{1-t}\,v\otimes e_n,\qquad\text{so that }\ I=tA+(1-t)B,\quad A-B=\frac1{1-t}\,v\otimes e_n .
+\]
+Then $\det B=1+\frac{t}{1-t}(1-\delta)>0$ and $\dist^2(B,\SOn)\le|B-I|^2=\frac{t^2}{(1-t)^2}|v|^2$.
+
+\begin{proof}[Proof of Theorem \ref{lower}]
+We may assume $\kappa\ge0$. Consider the laminate with the matrices $F_1,\dots,F_N$, each with weight $t/N$, and $B$ with weight $1-t$. By Lemma \ref{leaves}, its averages satisfy
+\[
+ \langle|\cdot-I|^2\rangle\ge t\bigl(2(1+q)-2\delta\bigr),\qquad
+ \langle\dist^2(\cdot,\SOn)\rangle\le t\bigl(1+(1+\delta)^2\bigr)+\frac{t^2}{1-t}|v|^2 .
+\]
+If first $\delta$ and then $t$ is chosen small enough, then
+\begin{equation}\label{gap}
+ \langle|\cdot-I|^2\rangle-\kappa\,\langle\dist^2(\cdot,\SOn)\rangle>0 .
+\end{equation}
+Indeed, the left-hand side divided by $t$ is at least $2(1+q)-2\delta-\kappa\bigl(1+(1+\delta)^2\bigr)-\kappa\frac{t}{1-t}|v|^2$, and this tends to $2(1+q-\kappa)>0$ as $t\to0$ and then $\delta\to0$. We fix such $\delta$ and $t$.
+
+By construction this is a finite laminate with average $I$: first $I$ is split into $A$ and $B$, with $\lambda=t$, $a=v/(1-t)$ and $m=e_n$, and then $A$ is split in $n-2$ rounds. All matrices that occur have positive determinant. Denote its members by $G_1,\dots,G_L$, where $L=N+1$, and their weights by $\lambda_1,\dots,\lambda_L$. Put $f(G)=|G-I|^2-\kappa\dist^2(G,\SOn)$, and let $\gamma=\sum_i\lambda_if(G_i)$, which is positive by \eqref{gap}.
+
+Let $U$ be an open ball with closure in $\Omega$ and let $\eta>0$. Lemma \ref{iter} with $F=I$ gives $\varphi$ and $U_1,\dots,U_L$. We set $u=x+\varphi$ and $E=U\setminus\bigcup_iU_i$. Since $|U_i|\ge\lambda_i|U|-\eta$ for all $i$ and $\sum_i\lambda_i=1$, we have
+\[
+ |E|\le L\eta,\qquad\bigl||U_i|-\lambda_i|U|\bigr|\le L\eta .
+\]
+On $E$ we use $\dist(\nabla u,\SOn)\le|\nabla u-I|\le M$, which gives $f(\nabla u)\ge-\kappa M^2$. Therefore
+\[
+ \int_Uf(\nabla u)\dx=\sum_{i=1}^Lf(G_i)|U_i|+\int_Ef(\nabla u)\dx
+ \ge\gamma|U|-L\eta\Bigl(\sum_{i=1}^L|f(G_i)|+\kappa M^2\Bigr).
+\]
+The numbers $\gamma$, $L$, $M$ and $f(G_i)$ do not depend on $\eta$. So the right-hand side is positive if $\eta$ is small enough, that is,
+\[
+ \int_U|\nabla u-I|^2\dx-\kappa\int_U\dist^2(\nabla u,\SOn)\dx>0 .
+\]
+Outside $U$ both integrands vanish, so the inequality holds on $\Omega$.
+
+It remains to see that $u$ is a diffeomorphism of $\R^n$. It is smooth, and $\det\nabla u>0$, so it is a local diffeomorphism. It is proper, since $u(x)=x$ outside a compact set. A proper local diffeomorphism from $\R^n$ to $\R^n$ is a covering map. Since $\R^n$ is connected and simply connected, the covering has one sheet, so $u$ is bijective and its inverse is smooth (Hadamard's theorem). In particular $u$ maps $\Omega$ onto $\Omega$.
+\end{proof}
+
+\begin{remark}
+The laminate can be read off from Lemma \ref{scalar}. For equality in \eqref{main} the function $h$ must vanish, so for $n\ge3$ only rotations and matrices with principal stretches $(s,\dots,s,0)$ are allowed. The matrices $F_i$ approach the second type as $\delta\to0$, and $B$ approaches $I$ as $t\to0$.
+\end{remark}
+
+\subsection{Volume-preserving deformations}
+
+We prove Theorem \ref{incthm} (b). To keep the determinant equal to $1$, we compose maps instead of adding perturbations. Let $\det F=1$, let $w,m\in\R^n$ be orthogonal unit vectors and $\beta\ge0$. A \emph{shear splitting} replaces $F$ by the two matrices
+\[
+ P=F(I+\beta\,w\otimes m),\qquad Q=F(I-\beta\,w\otimes m),
+\]
+each with half the weight of $F$. Then $\det P=\det Q=1$ and $\frac12(P+Q)=F$.
+
+\begin{lemma}\label{vpstep}
+Let $w,m\in\R^n$ be orthogonal unit vectors, $\beta\ge0$, let $U\subset\R^n$ be a bounded open set and $\eta>0$. There are a $C^\infty$ diffeomorphism $\psi$ of $\R^n$ with $\det\nabla\psi=1$ everywhere and $\psi(x)=x$ outside a compact subset of $U$, and disjoint open sets $U_+,U_-\subset U$, such that
+\[
+ \nabla\psi=I\pm\beta\,w\otimes m\ \text{ on }U_\pm,\qquad |U_\pm|\ge\tfrac12|U|-\eta,\qquad|\nabla\psi|\le2(\sqrt n+\beta+1)\ \text{ in }\R^n .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $H$ be the function from the proof of Lemma \ref{step} for $\lambda=\frac12$, multiplied by $2$: it is smooth and $1$-periodic, $-1\le H'\le1$, and $H'=\pm1$ on disjoint open intervals $J_\pm\subset(0,1)$ of length at least $\frac12-\eta'$. Subtracting a constant, we may assume $\int_0^1H=0$. Then $H=G'$ with a smooth $1$-periodic function $G$. Let $W$ and $\zeta$ be as in that proof. For $k\in\mathbb N$ let
+\[
+ S(x)=\frac{\beta}{k^2}\,\zeta(x)\,G(k\,m\cdot x),\qquad A(x)=x+(\partial_wS)(x)\,m,\qquad B(x)=x+(\partial_mS)(x)\,w ,
+\]
+where $\partial_w=w\cdot\nabla$ and $\partial_m=m\cdot\nabla$. Since $w\cdot m=0$,
+\[
+ \partial_wS=\frac\beta{k^2}(\partial_w\zeta)\,G(k\,m\cdot x),\qquad
+ \partial_mS=\frac\beta k\,\zeta\,H(k\,m\cdot x)+\frac\beta{k^2}(\partial_m\zeta)\,G(k\,m\cdot x).
+\]
+Hence $\nabla A=I+O(1/k)$ and $\nabla B=I+\beta\,\zeta\,H'(k\,m\cdot x)\,w\otimes m+O(1/k)$ uniformly. The matrices $\nabla A-I$ and $\nabla B-I$ have rank at most one, so
+\[
+ \det\nabla A=1+\partial_m\partial_wS=1+\partial_w\partial_mS=\det\nabla B .
+\]
+Let $k$ be so large that $|\nabla A-I|\le\frac12$ and $|\nabla B|\le\sqrt n+\beta+1$. Then $\det\nabla A>0$, and $A$ is a diffeomorphism of $\R^n$ by Hadamard's theorem, as in the proof of Theorem \ref{lower}. By the Neumann series $(\nabla A)^{-1}$ has operator norm at most $2$. The map $\psi=B\circ A^{-1}$ satisfies $\det\nabla\psi=1$ and $|\nabla\psi|\le2|\nabla B|\circ A^{-1}\le2(\sqrt n+\beta+1)$. In particular $B$ is also a diffeomorphism, by the same theorem, and so is $\psi$. Outside $\operatorname{supp}\zeta$ all three maps are the identity.
+
+On $W$ we have $\zeta=1$, so $A(x)=x$ and $\psi(x)=B(x)=x+\frac\beta kH(k\,m\cdot x)\,w$. Therefore $\nabla\psi=I\pm\beta\,w\otimes m$ on $U_\pm:=\{x\in W:k\,m\cdot x\in J_\pm+\Z\}$, and the bounds on $|U_\pm|$ hold for $\eta'$ small and $k$ large, as in Lemma \ref{step}.
+\end{proof}
+
+\begin{lemma}\label{vpiter}
+Let the matrices $F_1,\dots,F_N$ with weights $\lambda_1,\dots,\lambda_N$ be obtained from $I$ with weight $1$ by finitely many shear splittings. There is a constant $M$ such that for every bounded open set $U\subset\R^n$ and every $\eta>0$ there are a $C^\infty$ diffeomorphism $u$ of $\R^n$ with $\det\nabla u=1$ everywhere and $u(x)=x$ outside a compact subset of $U$, and disjoint open sets $U_1,\dots,U_N\subset U$, with
+\[
+ \nabla u=F_i\ \text{ on }U_i,\qquad|U_i|\ge\lambda_i|U|-\eta,\qquad|\nabla u|\le M .
+\]
+\end{lemma}
+
+\begin{proof}
+We use induction on the number of splittings and begin with $u(x)=x$. Suppose that $u$ and $U_1,\dots,U_N$ are given with $\eta/2$ in place of $\eta$, and that $F_j$ is split into $P$ and $Q$. Lemma \ref{vpstep}, applied in the set $U_j$ with $\eta/2$, gives $\psi$ and $U_\pm\subset U_j$. The map $u\circ\psi$ is a diffeomorphism with determinant $1$. It equals $u$ near every point outside $U_j$. Since $\psi$ is bijective and is the identity outside $U_j$, it maps $U_j$ onto itself. On $U_j$ we have $\nabla u=F_j$, so $\nabla(u\circ\psi)(x)=\nabla u(\psi(x))\nabla\psi(x)=F_j\nabla\psi(x)$ for $x\in U_j$. This equals $P$ on $U_+$ and $Q$ on $U_-$, and it is bounded by $2|F_j|(\sqrt n+\beta+1)$. The measures are estimated as in Lemma \ref{iter}.
+\end{proof}
+
+\begin{lemma}\label{vplam}
+Let $v_1,\dots,v_n>0$ and $\prod_iv_i=1$. There are $N=2^{n-1}$ matrices, obtained from $I$ by shear splittings and all with weight $1/N$, that have determinant $1$ and singular values $v_1,\dots,v_n$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $n$. For $n=1$ there is nothing to split. Let $n\ge2$, and order the $v_i$ such that $v_1\ge1\ge v_n$. Put $p=v_1v_n$. The $n-1$ numbers $p,v_2,\dots,v_{n-1}$ have product $1$. By the induction hypothesis there is a splitting of the unit matrix of size $n-1$ into $2^{n-2}$ matrices $G$ with these singular values. The matrices $\widetilde G=\mathrm{diag}(1,G)$ are then obtained by shear splittings from the unit matrix of size $n$. Write $\widetilde G=R\,\mathrm{diag}(1,p,v_2,\dots,v_{n-1})\,T^T$ with $R,T\in\SOn$. We split $\widetilde G$ with the vectors $Te_1$ and $Te_2$ and with $\beta=\sqrt{(v_1^2-1)(1-v_n^2)}$:
+\[
+ \widetilde G\,(I\pm\beta\,Te_1\otimes Te_2)=R\begin{pmatrix}Z_\pm&0\\0&\mathrm{diag}(v_2,\dots,v_{n-1})\end{pmatrix}T^T,\qquad Z_\pm=\begin{pmatrix}1&\pm\beta\\0&p\end{pmatrix}.
+\]
+The block $Z_\pm$ has determinant $v_1v_n$, and the square of its norm is $1+p^2+\beta^2=v_1^2+v_n^2$. Hence its singular values are $v_1$ and $v_n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{incthm} \textup{(b)}]
+We may assume $\kappa\ge0$. Choose $v\ne(1,\dots,1)$ with $v_i>0$, $\prod_iv_i=1$ and
+\[
+ \gamma:=\sum_iv_i^2-n-\kappa\sum_i(v_i-1)^2>0 .
+\]
+Let $F_1,\dots,F_N$ be the matrices of Lemma \ref{vplam}, let $U$ be an open ball with $\overline U\subset\Omega$, and let $u$ and $U_1,\dots,U_N$ be given by Lemma \ref{vpiter}. Since $\int_U\tr(\nabla u-I)\dx=0$, we have
+\[
+ \int_U|\nabla u-I|^2\dx-\kappa\int_U\dist^2(\nabla u,\SOn)\dx=\int_Ug(\nabla u)\dx
+\]
+with $g(G):=|G|^2-n-\kappa\dist^2(G,\SOn)$. On $U_i$ we have $g(\nabla u)=\gamma$. The remaining set has measure at most $N\eta$, and there $g(\nabla u)\ge-n-\kappa(M+\sqrt n)^2$. As $\gamma$, $N$ and $M$ do not depend on $\eta$, the integral is positive if $\eta$ is small. Outside $U$ both integrands vanish.
+\end{proof}
+
+\begin{remark}\label{attained}
+For $n\ge3$ the constant $M_n$ is attained. Let $\Omega\subset\R^n$ be a bounded domain. There is a Lipschitz map $u\ne x$ with $u=x$ on $\partial\Omega$ and $\det\nabla u=1$ almost everywhere for which equality holds in Theorem \ref{incthm} (a). This is in contrast to Theorem \ref{upper}. It follows from known results on differential inclusions. Let $a_1\ge\dots\ge a_n$ be the components of a vector at which the supremum in \eqref{Mn} is attained, and let $K$ be the set of all $F$ with $\det F=1$ and singular values $a_1,\dots,a_n$. If $\nabla u\in K$ almost everywhere, then the pointwise inequality in the proof of Theorem \ref{incthm} (a) is an equality almost everywhere, and hence so is the integral inequality. For $0\le\theta\le1$ let $K_\theta$ be the set defined in the same way with $a_i^\theta$ in place of $a_i$. By a theorem of Dacorogna and Tanteri \cite{DT} the rank-one convex hull of $K_\theta$ for $\theta>0$ consists of all $F$ with $\det F=1$ whose singular values $\sigma_1\ge\dots\ge\sigma_n$ satisfy $\sigma_1\cdots\sigma_l\le(a_1\cdots a_l)^\theta$ for $l<n$. Since $a\ne(1,\dots,1)$ and $\prod_ia_i=1$, we have $a_1\cdots a_l>1$ for $l<n$. So this hull contains a neighbourhood of $K_{\theta'}$ in $\{\det F=1\}$ for every $\theta'<\theta$. Let $0=\theta_1<\theta_2<\dots$ with $\theta_i\to1$. Sufficiently small neighbourhoods $U_i$ of $K_{\theta_i}$ in $\{\det F=1\}$ form an in-approximation of $K$ in the sense of M\"uller and \v{S}ver\'ak \cite{MS}, and $I\in U_1$. Their theorem on convex integration with a constraint on the determinant gives $u$.
+
+The same theory gives another proof that $M_n$ cannot be replaced by a smaller constant for Lipschitz maps. The construction above is elementary and gives smooth diffeomorphisms. For $n=2$ equality holds only if $u=x$, by Theorem \ref{upper}, since $M_2=K_2$.
+\end{remark}
+
+\subsection{Without a condition on the determinant}
+
+\begin{proposition}\label{nodet}
+Let $\Omega\subset\R^3$ be open and nonempty, and let $\kappa<8/3$. There is a $C^\infty$ map $u:\R^3\to\R^3$ with $u(x)=x$ outside a compact subset of $\Omega$ such that
+\[
+ \int_\Omega|\nabla u-I|^2\dx>\kappa\int_\Omega\dist^2(\nabla u,\mathrm{SO}(3))\dx .
+\]
+\end{proposition}
+
+\begin{proof}
+As before, we may assume $\kappa\ge0$. Let $A=\mathrm{diag}(1,1,-\tfrac{11}5)$. It is the average, with equal weights, of
+\[
+ F_1=\mathrm{diag}(\tfrac{13}5,1,-\tfrac{11}5),\qquad F_2=\mathrm{diag}(-\tfrac35,1,-\tfrac{11}5),
+\]
+and $F_1-F_2=\frac{16}5e_1\otimes e_1$. For both matrices $|F_i-I|^2=(\frac85)^2+(\frac{16}5)^2=\frac{64}5$. The distances follow from two explicit rotations:
+\[
+ |F_1-\mathrm{diag}(1,-1,-1)|^2=\tfrac{64}{25}+4+\tfrac{36}{25}=8,\qquad
+ |F_2-\mathrm{diag}(-1,1,-1)|^2=\tfrac4{25}+\tfrac{36}{25}=\tfrac85 .
+\]
+Hence $\frac12\sum_i|F_i-I|^2=\frac{64}5$ and $\frac12\sum_i\dist^2(F_i,\mathrm{SO}(3))\le\frac{24}5$, and the ratio of these numbers is $8/3$. For $0<t<1$ let $B=I+\frac{t}{1-t}\,\frac{16}5\,e_3\otimes e_3$. Then $I=tA+(1-t)B$, $A-B$ has rank one, and $\dist^2(B,\mathrm{SO}(3))\le|B-I|^2=O(t^2)$ as $t\to0$. So for $t$ small the finite laminate with the matrices $F_1,F_2$ (weights $t/2$) and $B$ (weight $1-t$) satisfies \eqref{gap}. The construction of $u$ from the laminate and the estimate of the integrals are the same as in the proof of Theorem \ref{lower}; the last step there, which shows that $u$ is a diffeomorphism, does not apply here. Lemmas \ref{step} and \ref{iter} hold without the assumption that the determinants are positive if the assertion $\det(F+\nabla\varphi)>0$ is omitted.
+\end{proof}
+
+\section{Small strain}
+
+\begin{proposition}\label{small}
+Let $n\ge2$ and $c_n:=\sum_{k=3}^n\binom nk n^{-k/2}$; thus $c_2=0$ and $c_3=1/(3\sqrt3)$. Let $\Omega\subset\R^n$ be a bounded open set, $0<\eps<1$, and let $u$ satisfy $u-x\in W^{1,2}_0(\Omega;\R^n)$ and $\dist(\nabla u,\SOn)\le\eps$ almost everywhere. Then
+\[
+ \int_\Omega|\nabla u-I|^2\dx\le2\,(1+c_n\eps)\int_\Omega\dist^2(\nabla u,\SOn)\dx .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $F\in\Mn$ with $\dist(F,\SOn)\le\eps$, and let $v_1\ge\dots\ge v_n\ge0$ be its singular values. If $\det F\le0$, then $\max_{R\in\SOn}\tr(R^TF)=v_1+\dots+v_{n-1}-v_n$, and therefore $\dist^2(F,\SOn)=\sum_{i<n}(v_i-1)^2+(v_n+1)^2\ge1$, which is impossible. So $\det F>0$. Put $d_i=v_i-1$ and let $e_k$ be the elementary symmetric polynomials of $d_1,\dots,d_n$. Then
+\[
+ \dist^2(F,\SOn)=\sum_id_i^2=:|d|^2,\qquad |F-I|^2=|d|^2+2e_1-2\tr(F-I),\qquad \det F-1=\sum_{k=1}^ne_k .
+\]
+Since $|d|^2=e_1^2-2e_2$, it follows that
+\begin{equation}\label{s0}
+ 2\dist^2(F,\SOn)-|F-I|^2=e_1^2+2\sum_{k=3}^ne_k+2\bigl[\tr(F-I)-(\det F-1)\bigr].
+\end{equation}
+By Maclaurin's inequality for $|d_1|,\dots,|d_n|$ and the inequality between the arithmetic and the quadratic mean, $|e_k|\le\binom nk\bigl(|d|/\sqrt n\bigr)^k$. Because $|d|\le\eps<1$, we get $\bigl|\sum_{k\ge3}e_k\bigr|\le c_n\eps|d|^2$, and \eqref{s0} gives
+\begin{equation}\label{s1}
+ |F-I|^2\le2(1+c_n\eps)\dist^2(F,\SOn)-2\bigl[\tr(F-I)-(\det F-1)\bigr].
+\end{equation}
+Let $B$ be an open ball that contains $\overline\Omega$, and extend $\varphi=u-x$ by zero to $B$. The gradient of $\varphi$ is bounded, because $\dist(\nabla u,\SOn)\le\eps$, and $\varphi$ has compact support in $B$. So $\varphi\in W^{1,n}_0(B;\R^n)$, and \eqref{null} holds in $B$. Insert $F=\nabla u(x)$ in \eqref{s1} and integrate over $B$. The bracket contributes nothing, and both other terms vanish in $B\setminus\Omega$.
+\end{proof}
+
+\section{Verification}\label{ver}
+
+The results of this paper have been formalised in Lean (version 4.36.0) with the library Mathlib (commit \texttt{fc4f59e5}). The source code of this formalisation and of the second one described below is available at \url{https://github.com/ssong26/Geometric_Rigidity}. The statement that combines the two theorems for smooth maps, \texttt{Rigidity.rigidity\_constant}, reads as follows. Let $n\ge2$, let $\Omega\subset\R^n$ be open and nonempty, and let $\kappa\in\R$. The inequality $\int_\Omega|\nabla u-I|^2\dx\le\kappa\int_\Omega\dist^2(\nabla u,\SOn)\dx$ holds for all $C^\infty$ diffeomorphisms $u$ of $\R^n$ with $\det\nabla u>0$ that equal the identity outside a compact subset of $\Omega$ if and only if $\kappa\ge1+\sqrt{n-1}$. Theorem \ref{upper} for $u-x\in W^{1,n}_0(\Omega;\R^n)$ is \texttt{sobolev\_upper}, and its case of equality is \texttt{sobolev\_equality}; here $W^{1,p}_0(\Omega)$ is defined as the closure of $C^\infty_c(\Omega)$. Theorem \ref{lower} is \texttt{rigidity\_sharp}. The following statements are also proved: Corollary \ref{cor}; the assertions of the introduction that for $n=2$ no condition on the determinant is needed and that $C(\Omega)\ge8/3$ and $C(\R^3)\ge8/3$ for $n=3$; Lemma \ref{scalar} with the cases of equality; Lemma \ref{pointwise} for $\det F>0$, and for $\det F=0$ the inequality that follows from it; Remark \ref{weak}; Theorem \ref{incthm}, where the sharpness in (b) is \texttt{incompressible\_sharp}; and Propositions \ref{nodet} and \ref{small}. Remark \ref{attained} is not formalised. The file \texttt{Complete.lean} lists the names. The formal proof contains no unproved statements and uses only the standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), as reported by \texttt{\#print axioms}. It differs from the text in some details; for instance, Lemma \ref{scalar} is proved there by moving pairs of stretches at constant sum instead of by a discussion of critical points.
+
+A second formalisation, with the same versions of Lean and Mathlib, was written by another AI system from an earlier version of this text, without access to the first one. It contains Theorem \ref{lower}, Theorem \ref{upper} for $C^1$ maps such that $u-x$ has compact support in $\Omega$, with the case of equality for $n\ge3$, Corollary \ref{cor}, Lemma \ref{scalar}, Lemma \ref{pointwise} as stated and Lemmas \ref{step} and \ref{iter}. It also contains no unproved statements and uses only the three standard axioms. Both formalisations follow the main steps of this paper, so they are two checks of one proof.
+
+\paragraph{Use of AI tools.} The author posed the problem and directed the work. Claude Opus 5.6 (Anthropic) found the result and the proofs, searched the literature, carried out the Lean formalisation and the numerical experiments, and drafted the manuscript. GPT-6.2 Sol (OpenAI) and Gemini Neon (Google) reviewed the text; the equality case for $n=2$ in Theorem \ref{upper}, the remark that the condition on the determinant is not needed for $n=2$, and the idea of the present proof of Proposition \ref{small} with an explicit constant come from Gemini's reviews. In a separate test Gemini Neon was given only the statements of Theorems \ref{upper} and \ref{lower}, without the proofs. It found proofs of both, with the same null Lagrangian and the same laminate; the present form of Case 2 in the proof of Lemma \ref{scalar} and Theorem \ref{incthm} (a) are taken from this test. In a later review Gemini Neon asked for the sharp constant for $\det\nabla u=1$ and supplied a proof of Theorem \ref{incthm} (b), including Lemma \ref{vplam}. Claude checked it, replaced the flow of a vector field used there by the explicit maps in Lemma \ref{vpstep}, and computed $M_3$. Gemini Neon Medium, used through Google Antigravity, wrote the second Lean formalisation. It also checked the part of the first one that contains Theorem \ref{lower} and Theorem \ref{upper} for $C^1$ maps; the other parts of the first formalisation were added later. Claude recompiled the second formalisation and compared its statements with the text. The author read the manuscript, checked its details with repeated critical questioning of the AI systems, and takes responsibility for the content.
+
+\begin{thebibliography}{9}\small
+\bibitem{DT} B. Dacorogna, C. Tanteri, Implicit partial differential equations and the constraints of nonlinear elasticity, J. Math. Pures Appl. 81 (2002), 311--341.
+\bibitem{FJM} G. Friesecke, R. D. James, S. M\"uller, A theorem on geometric rigidity and the derivation of nonlinear plate theory from three-dimensional elasticity, Comm. Pure Appl. Math. 55 (2002), 1461--1506.
+\bibitem{Horgan} C. O. Horgan, Korn's inequalities and their applications in continuum mechanics, SIAM Rev. 37 (1995), 491--511.
+\bibitem{John} F. John, Rotation and strain, Comm. Pure Appl. Math. 14 (1961), 391--413.
+\bibitem{Kohn} R. V. Kohn, New integral estimates for deformations in terms of their nonlinear strains, Arch. Rational Mech. Anal. 78 (1982), 131--172.
+\bibitem{LM} M. Lewicka, S. M\"uller, A note on the optimal constants in Korn's and geometric rigidity estimates in bounded and unbounded domains, Indiana Univ. Math. J. 65 (2016), 377--397. Preprint: On the optimal constants in Korn's and geometric rigidity estimates, in bounded and unbounded domains, under Neumann boundary conditions, \href{https://arxiv.org/abs/1501.01917}{arXiv:1501.01917}.
+\bibitem{MS} S. M\"uller, V. \v{S}ver\'ak, Convex integration with constraints and applications to phase transitions and partial differential equations, J. Eur. Math. Soc. 1 (1999), 393--422.
+\end{thebibliography}
+\end{document}

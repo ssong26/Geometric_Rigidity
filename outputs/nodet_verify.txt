@@ -1,0 +1,2 @@
+exact ratio 8/3
+16 leaves, float ratio 2.869445106033811 max |F| 5.0878294975559335

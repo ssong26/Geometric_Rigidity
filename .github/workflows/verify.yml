@@ -1,0 +1,75 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Numerical checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: sh run_checks.sh
+
+  lean:
+    name: Lean (${{ matrix.dir }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dir: lean
+            theorems: >-
+              sobolev_upper sobolev_equality rigidity_sharp rigidity_constant const_ge_on const_ge_space
+              sobolev_plane sobolev_incompressible incompressible_sharp incConst_two two_lt_incConst incConst_lt
+              incConst_three const_ge_on_three const_ge_space_three nodet_three sobolev_upper_two sobolev_small_strain
+          - dir: lean_second
+            theorems: >-
+              theorem_1_1_c1 theorem_1_1_c1_eq theorem_1_2 corollary_1_3_bounded corollary_1_3_univ
+              lemma_2_1 lemma_2_1_eq_iff lemma_2_2 lemma_3_1 lemma_3_2 lemma_3_3
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download the compiled Mathlib files
+        run: lake exe cache get
+      - name: Build
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee "$RUNNER_TEMP/build.log"
+          if grep -q sorryAx "$RUNNER_TEMP/build.log"; then exit 1; fi
+      - name: Check the axioms
+        env:
+          THEOREMS: ${{ matrix.theorems }}
+        run: |
+          set -euo pipefail
+          for t in $THEOREMS; do
+            printf 'import Rigidity\n#print axioms Rigidity.%s\n' "$t" > "$RUNNER_TEMP/Check.lean"
+            result="$(lake env lean "$RUNNER_TEMP/Check.lean")"
+            echo "$result"
+            test "$(echo "$result" | tr -d '\n' | sed 's/  */ /g')" = \
+              "'Rigidity.$t' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          done
+          echo "PASS: ${{ matrix.dir }}, only standard axioms" >> "$GITHUB_STEP_SUMMARY"
+      - name: Audit tests
+        if: matrix.dir == 'lean'
+        run: lake env lean AuditTests.lean

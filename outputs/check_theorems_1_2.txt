@@ -1,0 +1,8 @@
+constant term True
+n=2 True
+2 identity err 1.5e-14  min h 4.97e-07  K 2.000000  laminate 2.000000
+3 identity err 3.0e-14  min h 0.0638  K 2.414214  laminate 2.414212
+4 identity err 7.5e-14  min h 0.202  K 2.732051  laminate 2.732049
+5 identity err 2.9e-14  min h 0.337  K 3.000000  laminate 2.999998
+6 identity err 1.7e-13  min h 0.761  K 3.236068  laminate 3.236066
+Prop 4.1: matrices 17997 identity error 1.0658141036401503e-14 min slack 1e-13 | n=2 without det: 1.5987211554602254e-13
